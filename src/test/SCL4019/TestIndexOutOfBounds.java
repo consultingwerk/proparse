@@ -137,7 +137,7 @@ public class TestIndexOutOfBounds
 		File src;
 		ParseUnit pu;
 		
-		src = new File ("C:\\Work_STREAM\\SmartComponentLibrary\\Develop128\\UnitTests\\Consultingwerk\\SimpleCustomerBusinessEntity\\CustomerBusinessEntity.cls");
+		src = test.TestPaths.sclWorkspaceFile("UnitTests/Consultingwerk/SimpleCustomerBusinessEntity/CustomerBusinessEntity.cls");
 		
 		pu = new ParseUnit (src, "ISO8859-1");
 		Assert.assertNotNull(pu);

@@ -16,7 +16,7 @@ public class TestClass_PrePro extends TestCase
 	{
 		super.setUp();
 		
-		this.file = new File("C:\\Work\\Proparse\\Github\\proparse\\src\\test\\SCL3364\\testCode_PrePro.p");
+		this.file = new File("src/test/SCL3364/testCode_PrePro.p");
 		this.pu = new ParseUnit(file);
 		
 		this.pu.treeParser01();

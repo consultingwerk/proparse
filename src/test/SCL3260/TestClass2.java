@@ -21,7 +21,7 @@ public class TestClass2 extends TestCase {
 		
 		super.setUp();
 		
-		this.file = new File("C:\\Work\\Proparse\\Github\\proparse\\src\\test\\SCL3260\\test-procedure.p");
+		this.file = new File("src/test/SCL3260/test-procedure.p");
 		this.pu = new ParseUnit(file);
 		
 		pu.treeParser01();

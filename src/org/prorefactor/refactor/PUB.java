@@ -25,11 +25,11 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.TreeMap;
 
-import org.apache.commons.collections.bidimap.DualHashBidiMap;
 import org.prorefactor.core.IConstants;
 import org.prorefactor.core.JPNode;
 import org.prorefactor.core.TokenTypes;
@@ -114,7 +114,10 @@ public class PUB {
 	private ArrayList<SymbolRef> exportList;
 	private ArrayList<String> fileList;
 	private ArrayList<SymbolRef> importList;
-	private DualHashBidiMap stringTable;
+	/** The string table: the strings by index, and the index of each string (SCL-6417: replaces the
+	 * DualHashBidiMap of Apache Commons Collections). */
+	private ArrayList<String> stringTable;
+	private HashMap<String, Integer> stringIndexes;
 	private File cuFile;
 	private File pubFile;
 	private DataInputStream inStream;
@@ -162,7 +165,8 @@ public class PUB {
 		fileIndexes = new IntegerIndex<String>();
 		importList = new ArrayList<SymbolRef>();
 		tableMap = new TreeMap<String, TableRef>();
-		stringTable = new DualHashBidiMap();
+		stringTable = new ArrayList<String>();
+		stringIndexes = new HashMap<String, Integer>();
 		/* String index zero is not used.
 		 * This allows us to use 0 from JPNode.attrGet() to indicate "no string value present".
 		 */
@@ -524,10 +528,11 @@ public class PUB {
 	
 	
 	private int stringIndex(String s) {
-		Integer index = (Integer) stringTable.getKey(s);
+		Integer index = stringIndexes.get(s);
 		if (index==null) {
-			index = new Integer(stringTable.size()); // index is 0 if this is the first entry...
-			stringTable.put(index, s);
+			index = Integer.valueOf(stringTable.size()); // index is 0 if this is the first entry...
+			stringTable.add(s);
+			stringIndexes.put(s, index);
 		}
 		return index.intValue();
 	}
@@ -703,7 +708,7 @@ public class PUB {
 		int size = stringTable.size();
 		out.writeInt(size);
 		for(int i = 0; i < size; i++) {
-			out.writeUTF((String) stringTable.get(new Integer(i)));
+			out.writeUTF(stringTable.get(i));
 		}
 	}
 

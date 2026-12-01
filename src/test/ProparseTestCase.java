@@ -68,7 +68,7 @@ public abstract class ProparseTestCase
 			fail("Could not get PROPATH!");
 		}
 		
-		return propath;
+		return test.TestPaths.expand(propath);
 	}
 	
 	protected String getPropathFileName ()

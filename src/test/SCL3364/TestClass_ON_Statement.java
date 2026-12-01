@@ -14,7 +14,7 @@ public class TestClass_ON_Statement extends TestCase
 	{
 		super.setUp();
 		
-		this.file = new File("C:\\Work\\Proparse\\Github\\proparse\\src\\test\\SCL3364\\TestCode_ON_Statement.cls");
+		this.file = new File("src/test/SCL3364/TestCode_ON_Statement.cls");
 		this.pu = new ParseUnit(file);
 		
 		this.pu.treeParser01();

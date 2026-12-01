@@ -21,7 +21,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
 
-import org.apache.commons.io.FileUtils;
 import org.prorefactor.io.LogWriter;
 import org.prorefactor.refactor.PUB;
 import org.prorefactor.refactor.RefactorException;
@@ -101,8 +100,29 @@ public class Console {
 	public Collection findCompileUnits(File dir) {
 		String [] extensions = {"p","w","cls"};
 		out.println("Finding files...");
-		Collection files = FileUtils.listFiles(dir, extensions, true);
+		Collection<File> files = new ArrayList<File>();
+		addFilesWithExtensions(dir, extensions, files);
 		return files;
+	}
+
+
+	/** Adds the files of a directory and its sub directories that end with one of the extensions
+	 * (SCL-6417: replaces FileUtils.listFiles of Apache Commons IO). */
+	private static void addFilesWithExtensions(File dir, String [] extensions, Collection<File> files) {
+		File [] children = dir.listFiles();
+		if (children==null) return;
+		for (File child : children) {
+			if (child.isDirectory()) {
+				addFilesWithExtensions(child, extensions, files);
+				continue;
+			}
+			for (String extension : extensions) {
+				if (child.getName().endsWith("." + extension)) {
+					files.add(child);
+					break;
+				}
+			}
+		}
 	}
 
 

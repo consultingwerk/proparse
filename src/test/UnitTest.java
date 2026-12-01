@@ -23,7 +23,7 @@ public class UnitTest extends TestCase {
 	}
 /*
 	public void testParseUnit() {
-		java.io.File file = new File("C:\\Work\\Proparse\\Github\\proparse\\src\\test\\test.cls");
+		java.io.File file = new File("src/test/test.cls");
 	
 		ParseUnit pu = new ParseUnit(file);
 	
@@ -38,7 +38,7 @@ public class UnitTest extends TestCase {
 	}
 */
 	public void testParseUnit2() {
-		java.io.File file = new File("C:\\Work\\Proparse\\Github\\proparse\\src\\test\\TestClass122.cls");
+		java.io.File file = new File("src/test/TestClass122.cls");
 	
 		ParseUnit pu = new ParseUnit(file);
 	
@@ -54,7 +54,7 @@ public class UnitTest extends TestCase {
 	
 	/* SCL-3087 */
 	public void testParseUnit3() {
-		java.io.File file = new File("C:\\Work\\Proparse\\Github\\proparse\\src\\test\\Test_SCL-3087.cls");
+		java.io.File file = new File("src/test/Test_SCL-3087.cls");
 
 		
 		try {
@@ -77,7 +77,7 @@ public class UnitTest extends TestCase {
 	
 	/* SCL-3087 */
 	public void testIso8859_1() {
-		java.io.File file = new File("C:\\Work_STREAM\\SmartComponentLibrary\\Develop122\\ABL\\Consultingwerk\\SmartComponentsDemo\\OERA\\Sports2000\\CountryDataAccess.cls");
+		java.io.File file = test.TestPaths.sclWorkspaceFile("ABL/Sports2000/Domains/Setup/Implementation/Country/CountryDataAccess.cls");
 
 		com.joanju.proparse.Environment proparseEnv = null;		
 		org.prorefactor.core.schema.Schema proparseSchema = null;		
@@ -87,9 +87,9 @@ public class UnitTest extends TestCase {
 			proparseSchema = org.prorefactor.core.schema.Schema.getInstance();			
 			
 			proparseSchema.clear();
-			proparseSchema.loadSchema("C:\\Work\\Proparse\\Github\\proparse\\src\\test\\schema.txt");
+			proparseSchema.loadSchema("src/test/schema.txt");
 			
-			proparseEnv.configSet ("propath", "C:\\Work_STREAM\\SmartComponentLibrary\\Develop122\\ABL");			
+			proparseEnv.configSet ("propath", test.TestPaths.sclWorkspacePath("ABL"));			
 
 			proparseEnv.configSet ("batch-mode", "false");
 			proparseEnv.configSet ("opsys", "WIN32");
@@ -115,7 +115,7 @@ public class UnitTest extends TestCase {
 
 	/* SCL-3087 */
 	public void testUtf_8() {
-		java.io.File file = new File("C:\\Work_STREAM\\SmartComponentLibrary\\Develop122\\ABL\\Consultingwerk\\SmartComponentsDemo\\OERA\\Sports2000\\CountryDataAccess.cls");
+		java.io.File file = test.TestPaths.sclWorkspaceFile("ABL/Sports2000/Domains/Setup/Implementation/Country/CountryDataAccess.cls");
 
 		com.joanju.proparse.Environment proparseEnv = null;
 		org.prorefactor.core.schema.Schema proparseSchema = null;		
@@ -125,9 +125,9 @@ public class UnitTest extends TestCase {
 			proparseSchema = org.prorefactor.core.schema.Schema.getInstance();			
 			
 			proparseSchema.clear();
-			proparseSchema.loadSchema("C:\\Work\\Proparse\\Github\\proparse\\src\\test\\schema.txt");
+			proparseSchema.loadSchema("src/test/schema.txt");
 			
-			proparseEnv.configSet ("propath", "C:\\Work_STREAM\\SmartComponentLibrary\\Develop122\\ABL");			
+			proparseEnv.configSet ("propath", test.TestPaths.sclWorkspacePath("ABL"));			
 			
 			proparseEnv.configSet ("batch-mode", "false");
 			proparseEnv.configSet ("opsys", "WIN32");
@@ -153,7 +153,7 @@ public class UnitTest extends TestCase {
 
 	/* SCL-3087 */
 	public void test_pu_IllegalCharsetName() {
-		java.io.File file = new File("C:\\Work_STREAM\\SmartComponentLibrary\\Develop122\\ABL\\Consultingwerk\\SmartComponentsDemo\\OERA\\Sports2000\\CountryDataAccess.cls");
+		java.io.File file = test.TestPaths.sclWorkspaceFile("ABL/Sports2000/Domains/Setup/Implementation/Country/CountryDataAccess.cls");
 
 		com.joanju.proparse.Environment proparseEnv = null;
 		org.prorefactor.core.schema.Schema proparseSchema = null;		
@@ -163,9 +163,9 @@ public class UnitTest extends TestCase {
 			proparseSchema = org.prorefactor.core.schema.Schema.getInstance();			
 			
 			proparseSchema.clear();
-			proparseSchema.loadSchema("C:\\Work\\Proparse\\Github\\proparse\\src\\test\\schema.txt");
+			proparseSchema.loadSchema("src/test/schema.txt");
 			
-			proparseEnv.configSet ("propath", "C:\\Work_STREAM\\SmartComponentLibrary\\Develop122\\ABL");			
+			proparseEnv.configSet ("propath", test.TestPaths.sclWorkspacePath("ABL"));			
 			
 			proparseEnv.configSet ("batch-mode", "false");
 			proparseEnv.configSet ("opsys", "WIN32");
@@ -195,7 +195,7 @@ public class UnitTest extends TestCase {
 	
 	/* SCL-3087 */
 	public void test_pu_UnsupportedCharset() {
-		java.io.File file = new File("C:\\Work_STREAM\\SmartComponentLibrary\\Develop122\\ABL\\Consultingwerk\\SmartComponentsDemo\\OERA\\Sports2000\\CountryDataAccess.cls");
+		java.io.File file = test.TestPaths.sclWorkspaceFile("ABL/Sports2000/Domains/Setup/Implementation/Country/CountryDataAccess.cls");
 
 		com.joanju.proparse.Environment proparseEnv = null;
 		org.prorefactor.core.schema.Schema proparseSchema = null;		
@@ -205,9 +205,9 @@ public class UnitTest extends TestCase {
 			proparseSchema = org.prorefactor.core.schema.Schema.getInstance();			
 			
 			proparseSchema.clear();
-			proparseSchema.loadSchema("C:\\Work\\Proparse\\Github\\proparse\\src\\test\\schema.txt");
+			proparseSchema.loadSchema("src/test/schema.txt");
 			
-			proparseEnv.configSet ("propath", "C:\\Work_STREAM\\SmartComponentLibrary\\Develop122\\ABL");			
+			proparseEnv.configSet ("propath", test.TestPaths.sclWorkspacePath("ABL"));			
 			
 			proparseEnv.configSet ("batch-mode", "false");
 			proparseEnv.configSet ("opsys", "WIN32");
@@ -237,7 +237,7 @@ public class UnitTest extends TestCase {
 	
 	/* SCL-3087 */
 	public void test_pu_IllegalArgument() {
-		java.io.File file = new File("C:\\Work_STREAM\\SmartComponentLibrary\\Develop122\\ABL\\Consultingwerk\\SmartComponentsDemo\\OERA\\Sports2000\\CountryDataAccess.cls");
+		java.io.File file = test.TestPaths.sclWorkspaceFile("ABL/Sports2000/Domains/Setup/Implementation/Country/CountryDataAccess.cls");
 
 		com.joanju.proparse.Environment proparseEnv = null;
 		org.prorefactor.core.schema.Schema proparseSchema = null;		
@@ -247,9 +247,9 @@ public class UnitTest extends TestCase {
 			proparseSchema = org.prorefactor.core.schema.Schema.getInstance();			
 			
 			proparseSchema.clear();
-			proparseSchema.loadSchema("C:\\Work\\Proparse\\Github\\proparse\\src\\test\\schema.txt");
+			proparseSchema.loadSchema("src/test/schema.txt");
 			
-			proparseEnv.configSet ("propath", "C:\\Work_STREAM\\SmartComponentLibrary\\Develop122\\ABL");			
+			proparseEnv.configSet ("propath", test.TestPaths.sclWorkspacePath("ABL"));			
 			
 			proparseEnv.configSet ("batch-mode", "false");
 			proparseEnv.configSet ("opsys", "WIN32");
@@ -278,7 +278,7 @@ public class UnitTest extends TestCase {
 	}
 	
 	public void test_run_procedurebased_event_handler() throws Exception {
-		java.io.File file = new File("C:\\Work\\Proparse\\Github\\proparse\\src\\test\\run-procedure-based-handler.p");
+		java.io.File file = new File("src/test/run-procedure-based-handler.p");
 	
 		ParseUnit pu = new ParseUnit(file);
 		
@@ -297,7 +297,7 @@ public class UnitTest extends TestCase {
 	}
 	
 	public void test_run_classbased_event_handler() throws Exception {
-		java.io.File file = new File("C:\\Work\\Proparse\\Github\\proparse\\src\\test\\run-class-based-handler.p");
+		java.io.File file = new File("src/test/run-class-based-handler.p");
 	
 		ParseUnit pu = new ParseUnit(file);
 		

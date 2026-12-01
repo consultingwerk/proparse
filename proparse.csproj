@@ -20,7 +20,10 @@
 			<AssemblyVersion>5.1.0.$(VersionSuffix)</AssemblyVersion>
 			<AssemblyFileVersion>5.1.0.$(VersionSuffix)</AssemblyFileVersion>
 			<KeyFile>$(baseDir)\proparse.snk</KeyFile>
-			<Compile>$(baseDir)\proparse.jar;$(LibDir)\ant-1.8.1.jar;$(LibDir)\ant-launcher-1.8.1.jar;$(LibDir)\antlr-2.7.7.jar;$(LibDir)\commons-cli-1.2.jar;$(LibDir)\commons-collections-3.2.1.jar;$(LibDir)\commons-io-1.4.jar;$(LibDir)\commons-lang-2.4.jar;$(LibDir)\groovy-all-1.7.3.jar;$(LibDir)\jdbm-1.0.jar;$(LibDir)\json.org-01.jar;$(LibDir)\junit-3.8.1.jar</Compile>
+			<!-- SCL-6417: ANTLR 2.7.7 is the only library the parser needs at runtime. The test
+			     libraries (JUnit, Commons IO, Commons Lang) and the libraries of the legacy Groovy
+			     scripts (Groovy, Ant) stay out of the assembly. -->
+			<Compile>$(baseDir)\proparse.jar;$(LibDir)\antlr-2.7.7.jar</Compile>
 		</IkvmReference>
 	</ItemGroup>
 </Project>

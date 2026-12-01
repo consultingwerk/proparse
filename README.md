@@ -34,7 +34,7 @@ Repository layout
 | `src/org/prorefactor` | ProRefactor: tree parser (`treeparser`, `treeparser01`), schema handling, symbol scopes, refactoring helpers |
 | `src/de/consultingwerk` | Consultingwerk extensions |
 | `src/test` | JUnit 3 tests (`test.SCLnnnn.*`), one folder per SCL ticket, with the ABL test code next to the tests |
-| `lib/` | Java dependencies compiled into the assembly (ANTLR 2.7.7, commons-*, jdbm, json.org, junit 3.8.1, groovy 1.7.3, ant 1.8.1) |
+| `lib/` | Java libraries. Only ANTLR 2.7.7 is compiled into the assembly (`proparse.csproj`); JUnit 3.8.1, commons-io and commons-lang are needed by the JUnit tests only, Groovy 1.7.3 and Ant 1.8.1 by the legacy Groovy scripts, which the build skips (SCL-6417) |
 | `build.xml` | Ant build: compile, jar, and the IKVM/.NET build |
 | `proparse.csproj` | MSBuild project used by the Ant build to run IKVM |
 | `proparse.snk` | Strong name key for `proparse.net.dll` (public key token `cda1b098b1034b24`) |
@@ -130,9 +130,27 @@ java -cp "bin;lib/*" junit.textui.TestRunner test.SCL5228.TestOnStatement
 ```
 
 Some tests read their propath from `src/test/propath.txt` or
-`src/test/propath_128.txt` and resolve include files from a local OpenEdge
-installation; adjust those files to your machine if such tests fail with
-"Could not find include file".
+`src/test/propath_128.txt` and resolve include files from the OpenEdge
+installation and from a SmartComponent Library workspace. The files hold the
+placeholders `${DLC}`, `${SCL_WORKSPACE}` and `${PROPARSE_HOME}` (the repository
+root), resolved by `test.TestPaths`:
+
+| Placeholder | System property | Environment variable |
+|-------------|-----------------|----------------------|
+| `${DLC}` | `-Ddlc=...` | `DLC` |
+| `${SCL_WORKSPACE}` | `-Dscl.workspace=...` | `SCL_WORKSPACE` (or `SCL-WORKSPACE`) |
+
+```bat
+set DLC=C:\Progress\OpenEdge128_64
+set SCL_WORKSPACE=C:\Work_STREAM\SmartComponentLibrary\SmartComponentLibraryDev
+java -cp "bin;lib/*" junit.textui.TestRunner test.SCL4019.TestIndexOutOfBounds
+```
+
+Propath entries whose location is not configured are skipped. Tests that parse
+files of the SmartComponent Library workspace fail with a message naming the
+missing setting when `SCL_WORKSPACE` is not set. Test files of this repository
+are addressed relative to the repository root, so always run the tests from
+there.
 
 Working on the grammar
 ----------------------
@@ -178,5 +196,10 @@ Notes
   Ant `compile` target skips them; they are not needed by `proparse.net.dll`.
 * The Eclipse project (`.project`, `.classpath`) still works for day to day
   development. Eclipse compiles into the same `bin/` folder the Ant build uses.
-* IKVM prints many `IKVM0100: Class ... not found` warnings for optional
-  dependencies of Groovy and Ant (jline, ivy, servlet API). They are expected.
+* Only ANTLR 2.7.7 is compiled into the assembly (SCL-6417). Groovy, Ant,
+  JUnit, Commons IO and Commons Lang stay in `lib/` for the legacy Groovy
+  scripts and the JUnit tests; the test packages (`test.*`, `*.unittest`) are
+  not part of `proparse.jar`. A new runtime dependency has to be added to the
+  `Compile` list of `proparse.csproj` and the `runtime-classpath` of
+  `build.xml`. IKVM reports a class that the assembly needs but cannot find as
+  `IKVM0100: Class ... not found`; treat that warning as an error.

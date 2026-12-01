@@ -22,16 +22,16 @@ public class TestClass extends TestCase {
 		proparseSchema = org.prorefactor.core.schema.Schema.getInstance();			
 		
 		proparseSchema.clear();
-		proparseSchema.loadSchema("C:\\Work\\Proparse\\Github\\proparse\\src\\test\\SCL3302\\schema.txt");
+		proparseSchema.loadSchema("src/test/SCL3302/schema.txt");
 		
-		proparseEnv.configSet ("propath", "C:\\Work_STREAM\\SmartComponentLibrary\\Develop122\\ABL");			
+		proparseEnv.configSet ("propath", test.TestPaths.sclWorkspacePath("ABL"));			
 
 		proparseEnv.configSet ("batch-mode", "false");
 		proparseEnv.configSet ("opsys", "WIN32");
 		proparseEnv.configSet ("proversion", "12.2");
 		proparseEnv.configSet ("window-system", "MS-WINXP");						
 		
-		File file = new File("C:\\Work\\Proparse\\Github\\proparse\\src\\test\\SCL3302\\test-code.p");
+		File file = new File("src/test/SCL3302/test-code.p");
 		ParseUnit pu = new ParseUnit(file);
 		
 		pu.treeParser01();
