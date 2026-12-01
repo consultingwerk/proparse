@@ -19,7 +19,7 @@ public class TestClass extends TestCase {
 		
 		super.setUp();
 		
-		this.file = new File("C:\\Work\\Proparse\\Github\\proparse\\src\\test\\SCL3270\\testCode.p");
+		this.file = new File("src/test/SCL3270/testCode.p");
 		this.pu = new ParseUnit(file);
 		
 		pu.treeParser01();

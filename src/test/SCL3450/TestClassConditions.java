@@ -28,7 +28,7 @@ public class TestClassConditions extends TestCase
 			proparseSchema = org.prorefactor.core.schema.Schema.getInstance();			
 			
 			proparseSchema.clear();
-			proparseSchema.loadSchema("C:\\Work\\Proparse\\Github\\proparse\\src\\test\\schema.txt");
+			proparseSchema.loadSchema("src/test/schema.txt");
 			
 			proparseEnv.configSet ("propath", this.getPropath());			
 	
@@ -54,9 +54,9 @@ public class TestClassConditions extends TestCase
 		File target;
 		FileWriter fw;
 		
-		source = new File("C:\\Work\\Proparse\\GitHub\\proparse\\src\\test\\SCL3450\\test_cond.p");
+		source = new File("src/test/SCL3450/test_cond.p");
 
-		target = new File("C:\\Work\\Proparse\\GitHub\\proparse\\src\\test\\SCL3450\\test_cond_copy.p");
+		target = new File(System.getProperty("java.io.tmpdir"), "test_cond_copy.p");
 		fw = new FileWriter(target);
 
 		pu = new ParseUnit(source, "ISO8859-1");
@@ -134,6 +134,6 @@ public class TestClassConditions extends TestCase
 			fail("Could not get PROPATH!");
 		}
 		
-		return propath;
+		return test.TestPaths.expand(propath);
 	}
 }

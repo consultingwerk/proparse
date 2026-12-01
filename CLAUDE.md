@@ -41,9 +41,13 @@ Targets in `build.xml`:
 Everything the build produces is git-ignored (`bin/`, `output/`,
 `proparse.jar`). `obj/` is deleted by the build itself.
 
-Expected noise: hundreds of `warning IKVM0100: Class ... not found` lines for
-optional Groovy/Ant dependencies. A build is fine as long as Ant reports
-`BUILD SUCCESSFUL`.
+Only ANTLR 2.7.7 is compiled into the assembly (`Compile` list of
+`proparse.csproj`, `runtime-classpath` of `build.xml`, SCL-6417); the test
+packages are excluded from `proparse.jar`. Expected noise: several hundred
+`warning IKVM0102: Duplicate class name` lines (proparse.jar is both the
+reference and the first Compile entry). A `warning IKVM0100: Class ... not found`
+means product code references a library that is not compiled in - fix it. A
+build is fine as long as Ant reports `BUILD SUCCESSFUL`.
 
 ### Versioning
 
@@ -123,10 +127,13 @@ For a throwaway verification build, restore it with
 - Do not commit build outputs or `.bak` files; use git to restore files.
 - After opening a pull request, add a comment to the Jira ticket with the PR
   link and a description of the changes (Jira comments are written as ADF).
-- Some JUnit tests depend on a local OpenEdge install via
-  `src/test/propath*.txt` (include files like `adecomm/appserv.i`). Failures
-  of the form "Could not find include file" on a machine without that layout
-  are environmental, not regressions.
+- Never write absolute paths into tests. Repository files are addressed
+  relative to the repository root (`src/test/SCL1234/testCode.p`), files of the
+  SmartComponent Library workspace through `test.TestPaths.sclWorkspaceFile`,
+  and `src/test/propath*.txt` use the placeholders `${DLC}`, `${SCL_WORKSPACE}`
+  and `${PROPARSE_HOME}` (see README.md, *Running the tests*). Without `DLC` /
+  `SCL_WORKSPACE` the include files of OpenEdge (`adecomm/appserv.i`) and of the
+  SmartComponent Library are not found - environmental, not a regression.
 
 ## Legacy material (leave alone unless asked)
 

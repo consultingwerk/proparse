@@ -60,7 +60,7 @@ import org.prorefactor.core.TokenTypes;
 
 			boolean debug = true;
 			if (debug && file.getName().equals("bug06.p")) {
-				JPNodeLister lister = new JPNodeLister(pu.getTopNode(), "C:\\temp\\nodelister.txt", new TokenTypes());
+				JPNodeLister lister = new JPNodeLister(pu.getTopNode(), new File(System.getProperty("java.io.tmpdir"), "nodelister.txt").getPath(), new TokenTypes());
 				lister.print();
 			}
 

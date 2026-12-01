@@ -32,7 +32,7 @@ public class TestAnnotations extends TestCase {
 			proparseSchema = org.prorefactor.core.schema.Schema.getInstance();			
 			
 			proparseSchema.clear();
-			proparseSchema.loadSchema("C:\\Work\\Proparse\\Github\\proparse\\src\\test\\schema.txt");
+			proparseSchema.loadSchema("src/test/schema.txt");
 			
 			proparseEnv.configSet ("propath", this.getPropath());			
 	
@@ -41,7 +41,7 @@ public class TestAnnotations extends TestCase {
 			proparseEnv.configSet ("proversion", "12.3");
 			proparseEnv.configSet ("window-system", "MS-WINXP");
 			
-			file = new File("C:\\Work\\Proparse\\GitHub\\proparse\\src\\test\\SCL3722\\test_code.cls");
+			file = new File("src/test/SCL3722/test_code.cls");
 
 			pu = new ParseUnit(file, "ISO8859-1");
 			pu.treeParser01();
@@ -74,7 +74,7 @@ public class TestAnnotations extends TestCase {
 			fail("Could not get PROPATH!");
 		}
 		
-		return propath;
+		return test.TestPaths.expand(propath);
 	}
 	
 	/**

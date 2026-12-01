@@ -29,7 +29,7 @@ public class TestClass_StringIndexOutOfBounds
 			proparseSchema = org.prorefactor.core.schema.Schema.getInstance();			
 			
 			proparseSchema.clear();
-			proparseSchema.loadSchema("C:\\Work\\Proparse\\Github\\proparse\\src\\test\\schema.txt");
+			proparseSchema.loadSchema("src/test/schema.txt");
 			
 			proparseEnv.configSet ("propath", this.getPropath());			
 	
@@ -47,7 +47,7 @@ public class TestClass_StringIndexOutOfBounds
 
 	public void test_01() throws RefactorException
 	{
-		File source = new File("C:\\Work_STREAM\\SmartComponentLibrary\\Develop123\\UnitTests\\Consultingwerk\\RootPackageTest\\SCL2582\\TestClass.cls");
+		File source = test.TestPaths.sclWorkspaceFile("UnitTests/Consultingwerk/RootPackageTest/SCL2582/TestClass.cls");
 		ParseUnit pu = new ParseUnit(source, "ISO8859-1");
 		JPNode node;
 
@@ -60,7 +60,7 @@ public class TestClass_StringIndexOutOfBounds
 
 	public void test_02() throws RefactorException
 	{
-		File source = new File("C:\\Work_STREAM\\SmartComponentLibrary\\Develop123\\UnitTests\\Consultingwerk\\OeraTests\\SCL2577\\Module\\ModuleBusinessEntity.cls");
+		File source = test.TestPaths.sclWorkspaceFile("UnitTests/Consultingwerk/OeraTests1/SCL2577/Module/ModuleBusinessEntity.cls");
 		ParseUnit pu = new ParseUnit(source, "ISO8859-1");
 		JPNode node;
 
@@ -74,7 +74,7 @@ public class TestClass_StringIndexOutOfBounds
 	
 	public void test_03() throws RefactorException
 	{
-		File source = new File("C:\\Work_STREAM\\SmartComponentLibrary\\Develop123\\UnitTests\\Consultingwerk\\SmartComponentsTests\\SCL3337\\TestClass.cls");
+		File source = test.TestPaths.sclWorkspaceFile("UnitTests/Consultingwerk/SmartComponentsTests/SCL3337/TestClass.cls");
 		ParseUnit pu = new ParseUnit(source, "ISO8859-1");
 		JPNode node;
 
@@ -87,7 +87,7 @@ public class TestClass_StringIndexOutOfBounds
 	
 	public void test_04() throws RefactorException
 	{
-		File source = new File("C:\\Work_STREAM\\SmartComponentLibrary\\Develop123\\UnitTests\\Consultingwerk\\RestAppServerTests\\MockRestServerSessionActivator.cls");
+		File source = test.TestPaths.sclWorkspaceFile("UnitTests/Consultingwerk/RestAppServerTests/MockRestServerSessionActivator.cls");
 		ParseUnit pu = new ParseUnit(source, "ISO8859-1");
 		JPNode node;
 
@@ -159,6 +159,6 @@ public class TestClass_StringIndexOutOfBounds
 			fail("Could not get PROPATH!");
 		}
 		
-		return propath;
+		return test.TestPaths.expand(propath);
 	}
 }

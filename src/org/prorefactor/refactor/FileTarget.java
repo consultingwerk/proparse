@@ -10,9 +10,6 @@ package org.prorefactor.refactor;
 
 import java.io.Serializable;
 
-import org.json.JSONException;
-import org.json.JSONObject;
-
 /** A simple, sortable data structure for file, line, and column.
  * I use this as a key for JDBM records.
  */
@@ -56,13 +53,39 @@ public class FileTarget implements Comparable, Serializable {
 	}
 
 	
+	/** Returns the target as a JSON object: {"file":"...","line":n,"col":n}
+	 * (SCL-6417: written without the json.org library). */
 	@Override
 	public String toString() {
-		try {
-			return new JSONObject().put("file",filename).put("line",line).put("col",column).toString();
-		} catch (JSONException e) {
-			return e.toString();
+		return "{\"file\":" + quoteJson(filename) + ",\"line\":" + line + ",\"col\":" + column + "}";
+	}
+
+
+	/** Returns a string as a quoted JSON string literal (null as the JSON null value). */
+	private static String quoteJson(String s) {
+		if (s==null) return "null";
+		StringBuilder sb = new StringBuilder(s.length() + 2);
+		sb.append('"');
+		for (int i = 0; i < s.length(); i++) {
+			char c = s.charAt(i);
+			switch (c) {
+			case '"':  sb.append("\\\""); break;
+			case '\\': sb.append("\\\\"); break;
+			case '\b': sb.append("\\b"); break;
+			case '\f': sb.append("\\f"); break;
+			case '\n': sb.append("\\n"); break;
+			case '\r': sb.append("\\r"); break;
+			case '\t': sb.append("\\t"); break;
+			default:
+				if (c < 0x20) {
+					sb.append(String.format("\\u%04x", (int) c));
+				} else {
+					sb.append(c);
+				}
+			}
 		}
+		sb.append('"');
+		return sb.toString();
 	}
 
 	

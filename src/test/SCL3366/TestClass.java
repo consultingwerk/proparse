@@ -28,7 +28,7 @@ public class TestClass extends TestCase {
 			proparseSchema = org.prorefactor.core.schema.Schema.getInstance();			
 			
 			proparseSchema.clear();
-			proparseSchema.loadSchema("C:\\Work\\Proparse\\Github\\proparse\\src\\test\\schema.txt");
+			proparseSchema.loadSchema("src/test/schema.txt");
 			
 			proparseEnv.configSet ("propath", this.getPropath());			
 	
@@ -51,10 +51,10 @@ public class TestClass extends TestCase {
 		
 		JPNode node;
 		String txt;
-		File target = new File("C:\\Work\\Proparse\\GitHub\\proparse\\src\\test\\SCL3366\\testCode_copy.p");
+		File target = new File(System.getProperty("java.io.tmpdir"), "testCode_copy.p");
 		FileWriter fw = new FileWriter(target);
 		
-		source = new File("C:\\Work\\Proparse\\GitHub\\proparse\\src\\test\\SCL3366\\testCode.p");
+		source = new File("src/test/SCL3366/testCode.p");
 		pu = new ParseUnit(source);
 		pu.treeParser01();
 		
@@ -85,10 +85,10 @@ public class TestClass extends TestCase {
 		
 		JPNode node;
 		String txt;
-		File target = new File("C:\\Work\\Proparse\\GitHub\\proparse\\src\\test\\SCL3366\\c-customer_copy.w");
+		File target = new File(System.getProperty("java.io.tmpdir"), "c-customer_copy.w");
 		FileWriter fw = new FileWriter(target);
 		
-		source = new File("C:\\Work\\Proparse\\GitHub\\proparse\\src\\test\\SCL3366\\c-customer.w");
+		source = new File("src/test/SCL3366/c-customer.w");
 		pu = new ParseUnit(source);
 		pu.treeParser01();
 		
@@ -119,10 +119,10 @@ public class TestClass extends TestCase {
 		
 		JPNode node;
 		String txt;
-		File target = new File("C:\\Work\\Proparse\\GitHub\\proparse\\src\\test\\SCL3366\\wWin_copy.w");
+		File target = new File(System.getProperty("java.io.tmpdir"), "wWin_copy.w");
 		FileWriter fw = new FileWriter(target);
 		
-		source = new File("C:\\Work\\Proparse\\GitHub\\proparse\\src\\test\\SCL3366\\wWin.w");
+		source = new File("src/test/SCL3366/wWin.w");
 		pu = new ParseUnit(source);
 		pu.treeParser01();
 		
@@ -207,6 +207,6 @@ public class TestClass extends TestCase {
 			fail("Could not get PROPATH!");
 		}
 		
-		return propath;
+		return test.TestPaths.expand(propath);
 	}
 }

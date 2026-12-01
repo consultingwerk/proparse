@@ -2,7 +2,9 @@
 <project name="jars" default="make_dotnet_msbuild">
 
 	<property name="message" value="Building proparse..."/>
-	<property name="core_xclds" value="**/*.g,**/*.smap,**/*.SF,**/*.launch,**/*.testsuite,**/*.deploy,**/*.location,**/*.execution,**/*.datapool,**/*.artifact,**/*.html,**/*.svg,**/*.groovy,Release/**" />
+	<!-- SCL-6417: the JUnit tests (test/**, the unittest packages) and their test data stay out of proparse.jar
+	     and therefore out of proparse.net.dll; they run from bin/ (see README.md) -->
+	<property name="core_xclds" value="**/*.g,**/*.smap,**/*.SF,**/*.launch,**/*.testsuite,**/*.deploy,**/*.location,**/*.execution,**/*.datapool,**/*.artifact,**/*.html,**/*.svg,**/*.groovy,Release/**,test/**,**/unittest/**" />
 	<property name="output.dir" value="${basedir}\output"/>
 	<property name="output.dir.x64" value="${output.dir}\x64"/>
 	<property name="output.dir.x86" value="${output.dir}\x86"/>
@@ -22,6 +24,14 @@
 	<path id="build-classpath">
 		<fileset dir="lib">
 			<include name="*.jar"/>
+		</fileset>
+	</path>
+
+	<!-- SCL-6417: the libraries proparse.jar needs at runtime (manifest Class-Path, proparse.java.zip).
+	     Keep this in sync with the Compile list of proparse.csproj. -->
+	<path id="runtime-classpath">
+		<fileset dir="lib">
+			<include name="antlr-2.7.7.jar"/>
 		</fileset>
 	</path>
 
@@ -88,7 +98,7 @@
 		<buildnumber/>
 
 		<manifestclasspath property="lib.list" jarfile="proparse.jar">
-		   <classpath refid="build-classpath" />
+		   <classpath refid="runtime-classpath" />
 		</manifestclasspath>
 
 		<jar jarfile="proparse.jar" >
@@ -120,7 +130,7 @@
 		<zip destfile="${package.zip.java}">
 			<zipfileset file="${basedir}/proparse.jar" prefix="proparse.java"/>
 			<zipfileset file="${basedir}/build.number" prefix="proparse.java"/>
-			<zipfileset dir="${basedir}/lib" prefix="proparse.java/lib" includes="*.jar"/>
+			<zipfileset dir="${basedir}/lib" prefix="proparse.java/lib" includes="antlr-2.7.7.jar"/>
 		</zip>
 	</target>
 

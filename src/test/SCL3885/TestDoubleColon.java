@@ -73,6 +73,6 @@ public class TestDoubleColon extends TestCase
 			fail("Could not get PROPATH!");
 		}
 		
-		return propath;
+		return test.TestPaths.expand(propath);
 	}
 }
